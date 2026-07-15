@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshelf Login</title>
+
+    <link rel="stylesheet" href="index1.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left Section -->
+    <div class="left">
+        <h1>Study Smart</h1>
+        <h2>Read Anytime,<br>Anywhere.</h2>
+
+        <div class="illustration">
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Study">
+        </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+
+        <div class="login-box">
+
+            <h3>📚 Bookshelf</h3>
+
+            <h2>Sign In</h2>
+
+            <p class="new-user">
+                New here?
+                <a href="create.html">Create a BookStore Account</a>
+            </p>
+
+            <form id="loginForm">
+
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label>Password</label>
+
+                <div class="password">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required>
+
+                    <i class="fa-solid fa-eye" id="togglePassword"></i>
+
+                </div>
+
+                <div class="options">
+                    <a href="#" class="forgot">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <p id="message"></p>
+
+                <button type="submit" id="loginBtn">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="or">OR</div>
+
+            <button class="google">
+                <i class="fa-brands fa-google"></i>
+                Continue with Google
+            </button>
+
+            <button class="apple">
+                <i class="fa-brands fa-apple"></i>
+                Continue with Apple
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Load saved email
+window.onload = function(){
+
+    let savedEmail = localStorage.getItem("email");
+
+    if(savedEmail){
+        document.getElementById("email").value = savedEmail;
+    }
+
+};
+
+// Show / Hide Password
+
+const toggle = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+toggle.addEventListener("click", function(){
+
+    if(password.type === "password"){
+
+        password.type = "text";
+        this.classList.replace("fa-eye","fa-eye-slash");
+
+    }else{
+
+        password.type = "password";
+        this.classList.replace("fa-eye-slash","fa-eye");
+
+    }
+
+});
+
+// Login Validation
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let message = document.getElementById("message");
+
+    message.innerHTML = "";
+
+    if(email === "" || pass === ""){
+
+        message.style.color = "red";
+        message.innerHTML = "Please fill all fields.";
+        return;
+
+    }
+
+    if(pass.length < 6){
+
+        message.style.color = "red";
+        message.innerHTML = "Password must be at least 6 characters.";
+        return;
+
+    }
+
+    // Save email
+    localStorage.setItem("email", email);
+
+    let btn = document.getElementById("loginBtn");
+
+    btn.innerHTML = "Signing In...";
+    btn.disabled = true;
+
+    setTimeout(function(){
+
+        window.location.href = "Store.html";
+
+    },1500);
+
+});
+
+</script>
+
+</body>
+</html>

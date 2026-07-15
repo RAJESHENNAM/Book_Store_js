@@ -1,0 +1,234 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f7f8fb;
+}
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* Left */
+
+.left{
+    width:60%;
+    padding:90px;
+    position:relative;
+}
+
+
+
+.left h1{
+    margin-top:100px;
+    font-size:65px;
+    color:#132541;
+}
+
+.left h2{
+    margin-top:20px;
+    font-size:48px;
+    line-height:1.3;
+    color:#222;
+}
+.illustration{
+    margin-top:80px;
+}
+
+.illustration img{
+    width:320px;
+}
+
+/* Right */
+
+.right{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+
+    width:430px;
+
+    background:#fff;
+
+    padding:35px;
+
+    border-radius:10px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.12);
+
+}
+
+.card h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.card h1{
+    font-size:38px;
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:14px;
+    margin-bottom:18px;
+}
+
+.card a{
+    color:#0b63a4;
+    text-decoration:none;
+}
+
+.role{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.role button{
+    flex:1;
+    padding:12px;
+    background:white;
+    border:1px solid #ccc;
+    cursor:pointer;
+}
+
+.row{
+    display:flex;
+    gap:10px;
+}
+
+.row div{
+    flex:1;
+}
+
+label{
+    display:block;
+    margin:12px 0 5px;
+}
+
+input[type=text],
+input[type=email],
+input[type=password]{
+
+    width:100%;
+    padding:11px;
+
+    border:1px solid #ccc;
+
+    border-radius:5px;
+
+}
+
+.password{
+    position:relative;
+}
+
+.password i{
+    position:absolute;
+    right:12px;
+    top:12px;
+    color:#777;
+}
+
+small{
+    display:block;
+    margin-top:8px;
+    color:#777;
+    font-size:12px;
+}
+
+.check{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+    align-items:flex-start;
+    font-size:14px;
+}
+
+.create{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:25px;
+
+    border:none;
+
+    border-radius:25px;
+
+    background:#55b0e8;
+
+    color:rgb(225, 8, 8);
+
+    font-size:17px;
+
+    cursor:pointer;
+
+}
+
+/* .footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:25px;
+    color:#666;
+    font-size:14px;
+} */
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+}
+
+.left,
+.right{
+    width:100%;
+}
+
+.left{
+    padding:40px;
+    text-align:center;
+}
+
+.left h1{
+    font-size:45px;
+    margin-top:70px;
+}
+
+.left h2{
+    font-size:30px;
+}
+
+.moon{
+    left:40%;
+    font-size:70px;
+}
+
+.card{
+    width:90%;
+    margin:30px 0;
+}
+
+.row{
+    flex-direction:column;
+}
+
+.role{
+    flex-direction:column;
+}
+
+
+
+}

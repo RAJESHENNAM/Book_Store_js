@@ -1,0 +1,187 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(135deg,#fff7ed,#fde68a,#fef3c7);
+
+    padding:40px;
+}
+
+.container{
+
+    display:flex;
+
+    gap:40px;
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+/* Image */
+
+.book-image img{
+
+    width:300px;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.3);
+
+}
+
+/* Content */
+
+.content{
+    flex:1;
+}
+
+h1{
+
+    color:#8b4513;
+
+    font-size:46px;
+
+    margin-bottom:20px;
+}
+
+.intro{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    color:#444;
+
+    margin-bottom:25px;
+}
+
+/* About Box */
+
+.about{
+
+    background:#fff8dc;
+
+    padding:20px;
+
+    border-left:6px solid #d97706;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+}
+
+.about h2{
+
+    color:#7c2d12;
+
+    margin-bottom:15px;
+}
+
+.about p{
+
+    margin:10px 0;
+
+    font-size:18px;
+}
+
+/* Button */
+
+.btn{
+
+    display:inline-block;
+
+    background:#d97706;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 28px;
+
+    border-radius:30px;
+
+    font-size:18px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    background:#b45309;
+
+    transform:scale(1.05);
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+    text-align:center;
+}
+
+.book-image img{
+    width:220px;
+}
+
+}
+@keyframes fly1{
+
+    0%{transform:translate(0,0);}
+    25%{transform:translate(120px,-80px);}
+    50%{transform:translate(-80px,120px);}
+    75%{transform:translate(60px,-50px);}
+    100%{transform:translate(0,0);}
+
+}
+
+@keyframes fly2{
+
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-100px,100px);}
+    50%{transform:translate(150px,-60px);}
+    75%{transform:translate(-70px,-120px);}
+    100%{transform:translate(0,0);}
+
+}
+
+@keyframes fly3{
+
+    0%{transform:translate(0,0);}
+    20%{transform:translate(60px,140px);}
+    50%{transform:translate(-120px,50px);}
+    80%{transform:translate(100px,-100px);}
+    100%{transform:translate(0,0);}
+
+}
+
+@keyframes fly4{
+
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-140px,-70px);}
+    50%{transform:translate(90px,150px);}
+    75%{transform:translate(140px,-80px);}
+    100%{transform:translate(0,0);}
+
+}
+
+@keyframes fly5{
+
+    0%{transform:translate(0,0);}
+    25%{transform:translate(80px,-150px);}
+    50%{transform:translate(-90px,80px);}
+    75%{transform:translate(150px,50px);}
+    100%{transform:translate(0,0);}
+
+}

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books Locker : Books</title>
+
+    <link rel="stylesheet" href="store1.css">
+
+    <style>
+        /* Hover Animation */
+        .Books img{
+            transition:0.3s ease;
+            border-radius:10px;
+        }
+
+        .Books img:hover{
+            transform:scale(1.08);
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Scroll To Top Button */
+        #topBtn{
+            display:none;
+            position:fixed;
+            bottom:20px;
+            right:20px;
+            padding:10px 15px;
+            border:none;
+            border-radius:8px;
+            background:#007BFF;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        #topBtn:hover{
+            background:#0056b3;
+        }
+
+        #welcome{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        #bookTotal{
+            text-align:center;
+            font-size:18px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Welcome Message -->
+    <h2 id="welcome"></h2>
+
+    <!-- Total Books -->
+    <p id="bookTotal">
+        Total Books Available :
+        <span id="bookCount"></span>
+    </p>
+
+    <h1>For Kids:</h1>
+
+    <div class="Books">
+
+        <h2>
+            <a href="harry.html">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRd045GIovuVRKyCxWsC9tn-OdoHh5yS7zto8xzBs_sQ&s=10"
+                width="200"
+                alt="Harry Potter">
+            </a>
+
+            <figcaption>Harry Potter</figcaption>
+        </h2>
+
+        <h2>
+            <a href="rama.html">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg-WRAVzZb9pEemGPCKB10wR4BnALAOrQYW6Vhnai8dg&s=10"
+                width="200"
+                alt="Ramayana">
+            </a>
+
+            <figcaption>Ramayana</figcaption>
+        </h2>
+
+        <h2>
+            <a href="maha.html">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsm198-pZZgZGmmag-k55QqZOurjEQMybd8wnBTgQyiA&s=10"
+                width="200"
+                alt="Mahabharata">
+            </a>
+
+            <figcaption>Mahabharata</figcaption>
+        </h2>
+
+    </div>
+
+    <h1>For Students:</h1>
+
+    <div class="Books">
+
+        <h2>
+            <a href="math.html">
+                <img src="https://cdn.apcbooks.co.in/wp-content/uploads/2023/01/The-New-Book-of-Mathematics-10-1.jpg"
+                width="200"
+                alt="Mathematics">
+            </a>
+
+            <figcaption>Mathematics</figcaption>
+        </h2>
+
+        <h2>
+            <a href="history.html">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUd36MgkA8617VvMFDcT9WmbJ-W8f3sIVOdilTucWykg&s=10"
+                width="200"
+                alt="The Indian History">
+            </a>
+
+            <figcaption>The Indian History</figcaption>
+        </h2>
+
+    </div>
+
+    <!-- Scroll To Top Button -->
+    <button id="topBtn">⬆ Top</button>
+    <!-- Animated Background Books -->
+<div class="book-bg">
+    <span>📚</span>
+    <span>📖</span>
+    <span>📘</span>
+    <span>📙</span>
+    <span>📗</span>
+    <span>📕</span>
+    <span>📚</span>
+    <span>📖</span>
+    <span>📘</span>
+    <span>📙</span>
+    <span>📗</span>
+    <span>📕</span>
+</div>
+
+    <script>
+
+        // Welcome Message
+        let user = localStorage.getItem("");
+
+        if(user){
+            document.getElementById("welcome").innerHTML =
+            "📚 Welcome To Bookshelf " + user;
+        }
+        else{
+            document.getElementById("welcome").innerHTML =
+            "📚 Welcome to Books Locker";
+        }
+
+        // Display Total Books
+        document.getElementById("bookCount").innerHTML =
+        document.querySelectorAll(".Books img").length;
+
+        // Scroll To Top Button
+        let topBtn = document.getElementById("topBtn");
+
+        window.onscroll = function(){
+
+            if(document.body.scrollTop > 200 ||
+            document.documentElement.scrollTop > 200){
+
+                topBtn.style.display = "block";
+
+            }else{
+
+                topBtn.style.display = "none";
+
+            }
+
+        };
+
+        topBtn.onclick = function(){
+
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        };
+
+    </script>
+
+</body>
+</html>
